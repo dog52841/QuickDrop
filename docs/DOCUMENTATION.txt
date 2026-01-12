@@ -1,0 +1,297 @@
+🚀 App Name
+QuickDrop
+
+“Never forget anything again.”
+
+Tagline:
+One-tap voice capture for everything in your brain.
+
+🧠 The Pain (Why people will pay)
+
+People don’t need more planners.
+They need instant brain-dump.
+
+If capturing a task takes more than 3 seconds, it doesn’t get captured.
+
+QuickDrop fixes:
+
+ADHD forgetfulness
+
+“I’ll do it later”
+
+Mental overload
+
+Lost ideas
+
+This is a memory safety net.
+
+🧱 Stack
+
+Exactly what you asked:
+
+Frontend: Expo React Native
+
+Auth & DB: Supabase
+
+Payments: RevenueCat
+
+Voice → Text:
+
+For now: Web Speech API (Android)
+
+Or Whisper.cpp hosted
+
+Notifications: Expo Notifications
+
+Parsing: Mistral / Gemini API
+
+Hosting: Supabase + Expo
+
+🧩 Core Concept
+
+User never opens an app.
+
+They use:
+
+Floating bubble
+
+Lock screen widget
+
+Notification button
+
+Tap → Speak → Done.
+
+That’s it.
+
+🧭 App Structure (Screens)
+/app
+  ├─ (auth)
+  │   ├─ login.tsx
+  │   └─ signup.tsx
+  ├─ home.tsx
+  ├─ capture.tsx
+  ├─ edit.tsx
+  ├─ settings.tsx
+  ├─ paywall.tsx
+  └─ history.tsx
+
+🖥️ Screen 1 — Onboarding
+
+Purpose: Get user to first capture FAST.
+
+Layout:
+
+[Logo]
+"Never forget anything again."
+
+🎙 Capture anything in 1 tap  
+⏰ Get reminded automatically  
+🧠 Offload your brain  
+
+[Get Started]
+
+
+Then:
+
+"Allow microphone"
+"Allow notifications"
+
+
+No account yet.
+
+🧠 Screen 2 — First Capture
+[Mic Button (HUGE)]
+
+"Say something like:
+'Remind me to email John tomorrow morning'"
+
+
+User speaks → AI parses → show result:
+
+Task:
+"Email John"
+
+Time:
+Tomorrow 9:00am
+
+[Confirm]
+
+
+This is the “aha moment”.
+
+🏠 Screen 3 — Home (Today)
+
+Minimalist.
+
+TODAY
+
+• Email John
+• Buy milk
+• Finish homework
+
+[+ Capture]
+
+
+Swipe:
+
+Right → Done
+
+Left → Edit time
+
+🗓 History
+
+Simple log:
+
+Today
+Yesterday
+Last week
+
+
+Tap → Edit or delete.
+
+⚙️ Settings
+• Voice language
+• Reminder style
+• Daily summary (on/off)
+• Sync
+• Upgrade to Pro
+
+💳 Paywall
+
+Shown when:
+
+10 captures/day
+
+Wants history
+
+Wants cloud sync
+
+QUICKDROP PRO
+
+Unlimited captures  
+Cross-device sync  
+Full history  
+Priority voice  
+
+$7.99/month
+$39/year
+
+[Start Free Trial]
+
+
+RevenueCat handles this.
+
+🧠 Supabase Schema
+users
+id
+email
+created_at
+plan (free / pro)
+
+tasks
+id
+user_id
+content
+scheduled_for
+created_at
+completed
+source (voice/text)
+
+🧠 AI Flow
+
+When user speaks:
+
+Convert voice → text
+
+Send to Mistral:
+
+Extract:
+- task
+- date
+- time
+
+Return JSON
+
+
+Example:
+
+"Send homework to Raj tomorrow morning"
+
+→
+{
+  task: "Send homework to Raj",
+  date: "2026-01-13",
+  time: "09:00"
+}
+
+
+Store in Supabase.
+
+🔔 Reminders
+
+Every 5 minutes:
+
+Supabase edge function checks upcoming tasks
+
+Sends push via Expo
+
+💰 Monetization
+
+Free:
+
+10 captures/day
+
+No history
+
+No sync
+
+Pro:
+
+Unlimited
+
+Sync
+
+History
+
+Daily recap
+
+$5–$9/mo is perfect.
+
+🛠 48-Hour Build Plan
+Day 1
+
+Supabase auth
+
+Task table
+
+Mic → text
+
+Mistral parser
+
+Save tasks
+
+Today screen
+
+Day 2
+
+Notifications
+
+History
+
+RevenueCat
+
+Paywall
+
+Ship to TestFlight
+
+🚀 How this becomes $1K MRR
+
+You need ~150 users at $7/month.
+
+ADHD people.
+Students.
+Busy people.
+
+You don’t need 10,000 users.
+
+You need 150 who never want to forget again.
